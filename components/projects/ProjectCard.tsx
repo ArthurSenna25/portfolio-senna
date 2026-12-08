@@ -21,9 +21,10 @@ export function ProjectCard({ p, index }: { p: Project; index: number }) {
   } as CSSProperties;
   return (
     <article
+      data-card=""
       aria-labelledby={labelId}
       style={style}
-      className={`overflow-hidden rounded-lg border border-white/12 shadow-[inset_0_1px_0_rgba(255,255,255,.14),0_-24px_60px_rgba(0,0,0,.35)] ncmp:sticky ncmp:top-(--card-top) ncmp:h-(--card-h) ${
+      className={`relative origin-top overflow-hidden rounded-lg border border-white/12 shadow-[inset_0_1px_0_rgba(255,255,255,.14),0_-24px_60px_rgba(0,0,0,.35)] ncmp:sticky ncmp:top-(--card-top) ncmp:h-(--card-h) ${
         cnpem ? "bg-[#0B0F1C]" : "bg-[linear-gradient(160deg,#111a38_0%,#0A1020_62%)]"
       }`}
     >
@@ -101,6 +102,7 @@ export function ProjectCard({ p, index }: { p: Project; index: number }) {
           <Media p={p} />
         </div>
       </div>
+      <span data-card-shade="" aria-hidden className="pointer-events-none absolute inset-0 bg-bg opacity-0" />
     </article>
   );
 }

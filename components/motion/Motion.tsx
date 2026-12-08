@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { createKit, readEnv } from "@/lib/motion/kit";
 import { heroMotion } from "@/lib/motion/hero";
 import { revealsMotion } from "@/lib/motion/reveals";
+import { scenesMotion } from "@/lib/motion/scenes";
 
 /**
  * Orquestra o motion (GSAP + ScrollTrigger). Renderiza nada; o conteúdo é visível por padrão no CSS
@@ -22,6 +23,7 @@ export function Motion() {
       handle.kit.run(() => {
         heroMotion(handle.kit);
         revealsMotion(handle.kit);
+        scenesMotion(handle.kit);
       });
       handle.start();
       destroy = handle.destroy;
