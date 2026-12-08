@@ -1,12 +1,25 @@
-import { hero } from "@/lib/content";
+import { nav } from "@/lib/content";
+import { Hero } from "@/components/hero/Hero";
+import { Nav } from "@/components/nav/Nav";
+import { StackStrip } from "@/components/stack/StackStrip";
 
-// Fase 1: só a fundação. As seções entram na Fase 2.
 export default function Home() {
   return (
-    <main className="grid min-h-svh place-items-center p-6">
-      <h1 className="font-display text-[clamp(64px,18vw,240px)] leading-[.8] font-extrabold tracking-[-0.045em]">
-        {hero.name}
-      </h1>
-    </main>
+    <div className="relative min-h-screen">
+      <a
+        href="#conteudo"
+        className="fixed top-3 left-3 z-200 -translate-y-[160%] rounded-full bg-ice px-[18px] py-3 text-[14px] leading-none font-semibold text-bg focus:translate-y-0"
+      >
+        {nav.skip}
+      </a>
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_70%_55%_at_50%_18%,rgba(76,125,255,.16),rgba(76,125,255,0)_70%),radial-gradient(ellipse_50%_40%_at_85%_90%,rgba(98,230,255,.06),rgba(98,230,255,0)_70%),var(--color-bg)]"
+      />
+      <Nav />
+      <Hero />
+      <StackStrip />
+      <main id="conteudo" className="relative z-1" />
+    </div>
   );
 }

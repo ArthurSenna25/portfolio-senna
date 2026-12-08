@@ -18,6 +18,8 @@ export const NAV_LINKS: readonly Link[] = [
   { label: "Contato", href: "#contato" },
 ];
 
+export const nav = { menu: "Menu", resume: "Currículo", skip: "Pular para o conteúdo" } as const;
+
 export const hero = {
   greeting: "Oi, eu sou",
   name: "SENNA",
