@@ -63,13 +63,13 @@ export function About() {
         </div>
         <div className="mt-[clamp(48px,8svh,96px)] grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-[clamp(20px,3vw,40px)]">
           {about.cards.map((c) => (
-            <div key={c.title} className="grid content-start gap-2.5 border-t border-ice/14 pt-5">
+            <div key={c.title} data-reveal="" className="grid content-start gap-2.5 border-t border-ice/14 pt-5">
               <p className="m-0 font-mono text-[12px] tracking-[.14em] text-cyan uppercase">{c.title}</p>
               <p className="m-0 text-[16px] leading-[1.55] text-soft text-pretty">{c.text}</p>
             </div>
           ))}
         </div>
-        <p className="mt-[clamp(40px,6svh,72px)] max-w-[760px] font-serif text-[clamp(24px,2.4vw,38px)] leading-[1.2] text-[#DDE6F8] italic text-pretty">
+        <p data-reveal="" className="mt-[clamp(40px,6svh,72px)] max-w-[760px] font-serif text-[clamp(24px,2.4vw,38px)] leading-[1.2] text-[#DDE6F8] italic text-pretty">
           {about.closing}
         </p>
       </Container>

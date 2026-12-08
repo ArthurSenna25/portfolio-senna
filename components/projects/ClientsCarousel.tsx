@@ -1,25 +1,54 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { projectsUi, type Project } from "@/lib/content";
 import { Lightbox } from "./Lightbox";
+
+const AUTOPLAY_MS = 5000;
 
 const ARROW =
   "absolute top-1/2 z-2 size-11 -translate-y-1/2 cursor-pointer rounded-full border border-white/18 bg-bg/62 text-[18px] text-ice backdrop-blur-[10px] hover:bg-bg/85";
 
-/** Carrossel simples (sem autoplay): setas, pontos e clique abre o lightbox. */
+/** Carrossel: gira sozinho; pausa no hover, no foco e com o lightbox aberto; parado com prefers-reduced-motion. */
 export function ClientsCarousel({ title, shots }: Pick<Project, "title" | "shots">) {
   const [cur, setCur] = useState(0);
   const [open, setOpen] = useState(false);
+  const [held, setHeld] = useState(false);
+  const [reduced, setReduced] = useState(true); // seguro por padrão: só gira depois de checar a preferência
   const n = shots.length;
   const go = (i: number) => setCur(((i % n) + n) % n);
   const now = shots[cur];
+  const auto = !reduced && !held && !open && n > 1;
+
+  useEffect(() => {
+    const mq = matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduced(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    if (!auto) return;
+    const t = setInterval(() => setCur((c) => (c + 1) % n), AUTOPLAY_MS);
+    return () => clearInterval(t);
+  }, [auto, n, cur]);
+
+  const hold = {
+    onPointerEnter: () => setHeld(true),
+    onPointerLeave: () => setHeld(false),
+    onFocus: () => setHeld(true),
+    onBlur: () => setHeld(false),
+  };
+
   if (!now) return null;
 
   return (
     <>
-      <div className="relative aspect-video w-full overflow-hidden rounded-[16px] border border-white/14 bg-surface shadow-[0_30px_70px_rgba(0,0,0,.45)] ncmp:max-h-[calc(var(--card-h)_-_210px)]">
+      <div
+        {...hold}
+        className="relative aspect-video w-full overflow-hidden rounded-[16px] border border-white/14 bg-surface shadow-[0_30px_70px_rgba(0,0,0,.45)] ncmp:max-h-[calc(var(--card-h)_-_210px)]">
         {shots.map((s, i) => (
           <button
             key={s.src}
@@ -38,8 +67,8 @@ export function ClientsCarousel({ title, shots }: Pick<Project, "title" | "shots
         <button type="button" onClick={() => go(cur - 1)} aria-label={projectsUi.carousel.prev} className={`${ARROW} left-2.5`}>←</button>
         <button type="button" onClick={() => go(cur + 1)} aria-label={projectsUi.carousel.next} className={`${ARROW} right-2.5`}>→</button>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p aria-live="polite" className="m-0 font-mono text-[11px] tracking-[.12em] text-soft uppercase">
+      <div {...hold} className="flex flex-wrap items-center justify-between gap-3">
+        <p aria-live={auto ? "off" : "polite"} className="m-0 font-mono text-[11px] tracking-[.12em] text-soft uppercase">
           {cur + 1}/{n} · {now.label}
         </p>
         <div className="flex gap-0.5">

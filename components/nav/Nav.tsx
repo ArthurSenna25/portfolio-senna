@@ -17,7 +17,7 @@ export function Nav() {
   }, [open]);
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-[14px] z-60 flex flex-col items-center gap-2 px-3">
+    <header data-nav="" className="pointer-events-none fixed inset-x-0 top-[14px] z-60 flex flex-col items-center gap-2 px-3">
       <nav
         aria-label="Principal"
         className={`pointer-events-auto flex max-w-full items-center gap-0.5 rounded-full p-[5px] ${GLASS_NAV}`}

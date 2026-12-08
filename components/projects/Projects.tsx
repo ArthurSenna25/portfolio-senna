@@ -8,7 +8,7 @@ export function Projects() {
     <section id="projetos" className="relative pt-[clamp(96px,14svh,180px)] pb-[clamp(72px,10svh,140px)]">
       <Container>
         <Eyebrow className="mb-3">{projectsIntro.eyebrow}</Eyebrow>
-        <div className="mb-[clamp(36px,6svh,72px)] flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+        <div data-reveal="" className="mb-[clamp(36px,6svh,72px)] flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
           <h2 className="m-0 font-display text-[clamp(64px,12.5vw,204px)] leading-[.82] font-extrabold tracking-[-.055em]">
             {projectsIntro.title}
           </h2>

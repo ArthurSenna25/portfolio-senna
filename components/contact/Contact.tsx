@@ -35,6 +35,11 @@ export function Contact() {
               data-cta-magnet=""
               className="relative inline-flex min-h-[clamp(68px,9svh,88px)] w-full items-center justify-center gap-3.5 overflow-hidden rounded-full bg-ice px-[clamp(28px,3vw,44px)] font-display text-[clamp(20px,1.7vw,26px)] font-bold tracking-[-.02em] text-bg shadow-[0_20px_50px_rgba(76,125,255,.3)] transition-colors hover:bg-amber hover:text-bg"
             >
+              <span
+                aria-hidden
+                data-cta-shine=""
+                className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-[linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent)]"
+              />
               <span className="relative">{contact.whatsappCta}</span>
               <span aria-hidden className="relative">→</span>
             </a>

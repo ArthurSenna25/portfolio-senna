@@ -7,7 +7,7 @@ export function AiFlow() {
     <section id="ia" className="relative pt-[clamp(48px,8svh,96px)] pb-[clamp(72px,10svh,140px)]">
       <Container>
         <Eyebrow className="mb-3">{aiFlow.eyebrow}</Eyebrow>
-        <div className="mb-[clamp(28px,5svh,48px)] flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+        <div data-reveal="" className="mb-[clamp(28px,5svh,48px)] flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
           <h2 className="m-0 font-display text-[clamp(40px,6vw,96px)] leading-[.95] font-extrabold tracking-[-.045em]">
             {aiFlow.titleBefore}
             <span className="font-serif font-normal tracking-[-.01em] italic">{aiFlow.titleAccent}</span>
@@ -18,6 +18,7 @@ export function AiFlow() {
           {aiFlow.items.map((it) => (
             <div
               key={it.n}
+              data-reveal=""
               className="relative grid content-start gap-3.5 rounded-md border border-white/12 bg-white/5 p-[clamp(22px,2.4vw,32px)] backdrop-blur-[20px] backdrop-saturate-[140%] shadow-[inset_0_1px_0_rgba(255,255,255,.14)]"
             >
               <span aria-hidden className="font-mono text-[12px] tracking-[.14em] text-cyan">{it.n}</span>
