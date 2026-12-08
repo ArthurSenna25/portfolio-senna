@@ -1,8 +1,13 @@
 import { nav } from "@/lib/content";
+import { AiFlow } from "@/components/ai/AiFlow";
 import { About } from "@/components/about/About";
 import { Numbers } from "@/components/numbers/Numbers";
 import { Projects } from "@/components/projects/Projects";
 import { Services } from "@/components/services/Services";
+import { Arsenal } from "@/components/arsenal/Arsenal";
+import { Contact } from "@/components/contact/Contact";
+import { Footer } from "@/components/footer/Footer";
+import { Journey } from "@/components/journey/Journey";
 import { Hero } from "@/components/hero/Hero";
 import { Nav } from "@/components/nav/Nav";
 import { StackStrip } from "@/components/stack/StackStrip";
@@ -28,7 +33,12 @@ export default function Home() {
         <Numbers />
         <Services />
         <Projects />
+        <AiFlow />
+        <Journey />
+        <Arsenal />
+        <Contact />
       </main>
+      <Footer />
     </div>
   );
 }

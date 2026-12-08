@@ -42,6 +42,10 @@ body {
 }
 
 @layer base {
+  /* O protótipo não define line-height global (usa "normal"); o preflight do Tailwind usaria 1.5. */
+  html {
+    line-height: normal;
+  }
   a {
     color: inherit;
     text-decoration: none;
