@@ -4,7 +4,7 @@ import { Chip, type ChipSize } from "./Chip";
 // Duas linhas (soft em cima, stack embaixo): usada no hero compacto e na faixa de fallback.
 export function ChipGroups({ size, className }: { size: ChipSize; className: string }) {
   return (
-    <div className={className}>
+    <div data-hero-in="" className={className}>
       <div className="flex flex-wrap justify-center gap-2">
         {hero.softChips.map((c) => (
           <Chip key={c} kind="soft" size={size}>{c}</Chip>

@@ -87,3 +87,17 @@ body {
 @media (prefers-reduced-motion: reduce) {
   [data-chip-float] { animation: none !important; }
 }
+
+/* Variante `pin`: Jornada fixa (sticky) só em telas ≥ 900×720 e fora do layout compacto. */
+@custom-variant pin (@media (min-width: 1000px) and (min-aspect-ratio: 1101/1000) and (min-height: 720px));
+
+/* Loader: failsafe sem JS. Se o JS não assumir (data-js), a cortina sobe sozinha em 1,5 s. */
+@keyframes loader-failsafe {
+  to { clip-path: inset(0 0 100% 0); visibility: hidden; }
+}
+[data-loader]:not([data-js]) {
+  animation: loader-failsafe 0.01s linear 1.5s forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-loader] { display: none; }
+}

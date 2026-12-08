@@ -10,6 +10,8 @@ import { Footer } from "@/components/footer/Footer";
 import { Journey } from "@/components/journey/Journey";
 import { Hero } from "@/components/hero/Hero";
 import { Nav } from "@/components/nav/Nav";
+import { Loader } from "@/components/motion/Loader";
+import { Motion } from "@/components/motion/Motion";
 import { StackStrip } from "@/components/stack/StackStrip";
 
 export default function Home() {
@@ -25,6 +27,8 @@ export default function Home() {
         aria-hidden
         className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_70%_55%_at_50%_18%,rgba(76,125,255,.16),rgba(76,125,255,0)_70%),radial-gradient(ellipse_50%_40%_at_85%_90%,rgba(98,230,255,.06),rgba(98,230,255,0)_70%),var(--color-bg)]"
       />
+      <Loader />
+      <Motion />
       <Nav />
       <Hero />
       <StackStrip />

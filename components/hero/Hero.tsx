@@ -28,7 +28,7 @@ export function Hero() {
           data-hero-title=""
           className="pointer-events-none relative z-1 col-start-1 row-start-1 justify-self-center self-start ncmp:self-end ncmp:mb-[calc(var(--avw)*.89-var(--tfs)*.25-var(--padb))]"
         >
-          <p className="mb-[.1em] ml-[.08em] font-serif text-[clamp(22px,2.4vw,44px)] leading-none italic">
+          <p data-hero-in="" className="mb-[.1em] ml-[.08em] font-serif text-[clamp(22px,2.4vw,44px)] leading-none italic">
             {hero.greeting}
           </p>
           <h1
@@ -61,13 +61,13 @@ export function Hero() {
         />
 
         <div data-qa-item="" className={`${BLOCK} col-start-1 row-start-4 ncmp:row-start-1 ncmp:justify-self-start`}>
-          <p className="m-0 font-display text-[clamp(22px,1.9vw,32px)] leading-[1.08] font-bold tracking-[-.03em] text-balance">
+          <p data-hero-in="" className="m-0 font-display text-[clamp(22px,1.9vw,32px)] leading-[1.08] font-bold tracking-[-.03em] text-balance">
             {hero.promiseBefore}
             <span className="font-serif font-normal tracking-[-.01em] italic">{hero.promiseAccent}</span>
             {hero.promiseAfter}
           </p>
-          <p className="m-0 max-w-[420px] text-[16px] leading-[1.55] text-soft text-pretty">{hero.subtitle}</p>
-          <span className="glass inline-flex flex-wrap items-center gap-x-2.5 gap-y-2 self-start rounded-[20px] py-2 pr-3.5 pl-2.5 font-mono text-[12px] tracking-[.08em] uppercase">
+          <p data-hero-in="" className="m-0 max-w-[420px] text-[16px] leading-[1.55] text-soft text-pretty">{hero.subtitle}</p>
+          <span data-hero-in="" className="glass inline-flex flex-wrap items-center gap-x-2.5 gap-y-2 self-start rounded-[20px] py-2 pr-3.5 pl-2.5 font-mono text-[12px] tracking-[.08em] uppercase">
             <span aria-hidden className="grid size-5 place-items-center rounded-full bg-cyan/14 text-[11px] text-cyan">★</span>
             {hero.badge}
             <span aria-hidden className="text-cyan">·</span>
@@ -82,7 +82,7 @@ export function Hero() {
         </div>
 
         <div data-qa-item="" className={`${BLOCK} col-start-1 row-start-5 items-stretch ncmp:row-start-1 ncmp:items-end ncmp:justify-self-end`}>
-          <div className="flex w-full flex-wrap gap-2.5 ncmp:justify-end">
+          <div data-hero-in="" className="flex w-full flex-wrap gap-2.5 ncmp:justify-end">
             <a
               href="#projetos"
               className="glass inline-flex min-h-[52px] flex-[1_1_200px] items-center justify-center rounded-full px-[22px] text-[15px] font-medium transition-colors hover:bg-white/12 ncmp:flex-none"
