@@ -1,4 +1,7 @@
 import { nav } from "@/lib/content";
+import { About } from "@/components/about/About";
+import { Numbers } from "@/components/numbers/Numbers";
+import { Services } from "@/components/services/Services";
 import { Hero } from "@/components/hero/Hero";
 import { Nav } from "@/components/nav/Nav";
 import { StackStrip } from "@/components/stack/StackStrip";
@@ -19,7 +22,11 @@ export default function Home() {
       <Nav />
       <Hero />
       <StackStrip />
-      <main id="conteudo" className="relative z-1" />
+      <main id="conteudo" className="relative z-1">
+        <About />
+        <Numbers />
+        <Services />
+      </main>
     </div>
   );
 }
