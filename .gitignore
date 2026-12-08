@@ -1,0 +1,29 @@
+# dependências e build
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# segredos e config privada
+.env*
+!.env.example
+.claude/settings.local.json
+_ambiente-global/
+
+# material do handoff que não vai para o repositório público
+docs/handoff/uploads/
+docs/handoff/shots/
+docs/handoff/scratch/
+docs/handoff/portfolio/
+# kit pessoal de método (não é decisão do projeto) e arquivos soltos dele
+/docs/*.md
+/docs/templates/
+/CHANGELOG-v5.md
+/LEIA-ME.md
+
+# ruído
+.DS_Store
+Thumbs.db
+npm-debug.log*
+.vercel
