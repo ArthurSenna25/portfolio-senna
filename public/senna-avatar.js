@@ -131,7 +131,7 @@ function mount(el,o){
     if(!forced&&R.peekDone&&coarse&&!R.lensUsed&&R.nextPeek&&t>R.nextPeek){R.peek=0;R.peekDone=false}
     lensS.t=want;lx.t=cx;ly.t=cy;if(lx.x===0&&ly.x===0){lx.x=cx;ly.x=cy}
     const lens=clamp(lensS.step(dt),0,1.02),lcx=lx.step(dt),lcy=ly.step(dt);
-    if(lens>.5&&!R.lensUsed){R.lensUsed=true;ls('sa_hint_seen','1');if(hint)hint.classList.add('sa-off')}
+    if(lens>.5&&!R.lensUsed&&(forced||(R.inside&&R.ptr&&R.peek<0))){R.lensUsed=true;ls('sa_hint_seen','1');if(hint)hint.classList.add('sa-off')}
     // head: rigido
     stage.style.transform=(reduce||!GAZE)?'none':'translate3d('+(hx*5).toFixed(2)+'px,'+(hy*3).toFixed(2)+'px,0) rotate('+(hx*0.7).toFixed(3)+'deg) scale('+(1+Math.abs(hx)*.004).toFixed(4)+')';
     // composicao

@@ -41,3 +41,6 @@ Decisões tomadas por padrão (o briefing não decidia, ou o ambiente exigiu). C
 22. Fundo `#gl` em WebGL puro (sem Three), meia resolução, ~30 fps, pausa com aba oculta. Sem WebGL, saveData ou reduced-motion: fundo CSS estático (gradiente radial).
 23. DPR do avatar ≤ 1,75 (≤ 1,25 no compacto); geometria com 40 segmentos no compacto, 72 no desktop.
 24. Reveals que escondem conteúdo (foto do Sobre, linhas do Contato, contadores) só aplicam o estado oculto se o elemento estiver abaixo da dobra, checam a posição real no mount, no 1º gesto e no scroll, e forçam o estado final se o rAF estiver pausado.
+
+## Fase 3 — avatar (Next.js)
+31. **Runtime do avatar v7.2: a dica só some após hover real.** `public/senna-avatar.js` substituído pelo arquivo corrigido, sem edição (o comentário de cabeçalho do arquivo ainda diz "v7"). SHA-256: `56b627de88f8fb78eb19756f83fe50958a3a95edbbafbce641de48c9138470cf`. Corrige a pílula "Conheça o outro lado" que sumia sozinha após o peek automático. Os `face_full.webp` seguem idênticos ao protótipo (`avatar-eyes` 8b657c8e…, `avatar-eyes-suit` 0e299968…).
