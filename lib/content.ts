@@ -158,6 +158,8 @@ export type Project = {
   link?: Link;
   linkNote?: string;
   frame?: string; // legenda da "janela" do mockup
+  // Moldura do mockup: proporção da imagem principal, fundo e grade de miniaturas (as demais shots).
+  media?: { w: number; h: number; bg: string; thumbCols: number; thumbRatio: string };
   shots: readonly Shot[];
   disclaimer?: string;
 };
@@ -169,6 +171,14 @@ export const projectsIntro = {
 };
 
 const DEMO_NOTE = "Dados fictícios de demonstração";
+
+export const projectsUi = {
+  demoNote: DEMO_NOTE,
+  cnpemSlices: ["Original", "Limiar", "Região"],
+  cnpemIllustrationLabel: "Ilustração sintética de três fatias: original, limiarizada e segmentada",
+  carousel: { prev: "Imagem anterior", next: "Próxima imagem" },
+  lightbox: { close: "Fechar", prev: "Anterior", next: "Próxima" },
+} as const;
 
 export const projects: readonly Project[] = [
   {
@@ -186,6 +196,7 @@ export const projects: readonly Project[] = [
     // Só o link do GitHub (exigência do regulamento do hackathon). Sem deploy.
     link: { label: "Ver código", href: "https://github.com/ArthurSenna25/conta-comigo" },
     frame: "conta-comigo · landing",
+    media: { w: 932, h: 725, bg: "#04060C", thumbCols: 5, thumbRatio: "3 / 4" },
     disclaimer: DEMO_NOTE,
     shots: [
       {
@@ -223,6 +234,7 @@ export const projects: readonly Project[] = [
     stack: ["Next.js", "Drizzle", "PostgreSQL", "better-auth", "Stripe"],
     link: { label: "Ver site", href: "https://doctor-agenda-sennadev.vercel.app" },
     frame: "doctor-agenda-sennadev.vercel.app",
+    media: { w: 1366, h: 641, bg: "#FFFFFF", thumbCols: 3, thumbRatio: "16 / 9" },
     disclaimer: DEMO_NOTE,
     shots: [
       {
@@ -249,6 +261,7 @@ export const projects: readonly Project[] = [
     stack: ["TypeScript", "Node.js", "Express", "Oracle", "HTML/CSS/JS"],
     link: { label: "GitHub", href: "https://github.com/murilocunha3103/PI-II-Time-8" },
     frame: "demandas pi-ii",
+    media: { w: 800, h: 411, bg: "#F3EBE1", thumbCols: 4, thumbRatio: "16 / 9" },
     disclaimer: DEMO_NOTE,
     shots: [
       {

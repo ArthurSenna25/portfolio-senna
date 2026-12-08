@@ -1,6 +1,7 @@
 import { nav } from "@/lib/content";
 import { About } from "@/components/about/About";
 import { Numbers } from "@/components/numbers/Numbers";
+import { Projects } from "@/components/projects/Projects";
 import { Services } from "@/components/services/Services";
 import { Hero } from "@/components/hero/Hero";
 import { Nav } from "@/components/nav/Nav";
@@ -26,6 +27,7 @@ export default function Home() {
         <About />
         <Numbers />
         <Services />
+        <Projects />
       </main>
     </div>
   );

@@ -14,7 +14,7 @@ export function StackStrip() {
             className="flex items-center gap-8 pr-8 font-display text-[clamp(26px,3.2vw,52px)] leading-none font-bold tracking-[-.03em] whitespace-nowrap text-[#DDE6F8]"
           >
             {s}
-            <span className="font-mono text-[.5em] font-normal text-cyan">//</span>
+            <span className="font-mono text-[.5em] font-normal text-cyan">{"//"}</span>
           </span>
         ))}
       </div>
