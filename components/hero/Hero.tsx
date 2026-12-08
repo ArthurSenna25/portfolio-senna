@@ -1,4 +1,6 @@
 import type { CSSProperties } from "react";
+import { preload } from "react-dom";
+import { Avatar } from "@/components/avatar/Avatar";
 import { WHATSAPP_HREF, avatarLabels, hero } from "@/lib/content";
 import { ChipArc } from "./ChipArc";
 import { ChipGroups } from "./ChipGroups";
@@ -13,6 +15,7 @@ const VARS = {
 const BLOCK = "relative z-3 flex flex-col gap-3.5 self-end ncmp:max-w-[min(420px,calc(50vw-var(--avw)*.475-clamp(20px,4vw,64px)-20px))]";
 
 export function Hero() {
+  preload("/avatar-eyes/face_full.webp", { as: "image", fetchPriority: "high" });
   return (
     <>
       <section
@@ -46,15 +49,8 @@ export function Hero() {
             aria-hidden
             className="pointer-events-none absolute -inset-x-[15%] -top-[5%] bottom-[10%] bg-[radial-gradient(closest-side,rgba(76,125,255,.34),rgba(76,125,255,.08)_55%,rgba(76,125,255,0))]"
           />
-          {/* Fase 3: o avatar entra aqui. Caixa vazia com a proporção e posição do protótipo. */}
           <div data-av-intro="" className="absolute inset-0 flex justify-center">
-            <div
-              id="avatar-wrap"
-              data-avatar-box=""
-              role="group"
-              aria-label={avatarLabels.hero}
-              className="relative h-full flex-none aspect-[896/1200]"
-            />
+            <Avatar id="avatar-wrap" box label={avatarLabels.hero} className="h-full flex-none aspect-[896/1200]" />
           </div>
           <ChipArc />
         </div>

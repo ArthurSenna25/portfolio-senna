@@ -1,4 +1,5 @@
 import { RESUME_HREF, WHATSAPP_HREF, avatarLabels, contact } from "@/lib/content";
+import { Avatar } from "@/components/avatar/Avatar";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 
@@ -68,14 +69,8 @@ export function Contact() {
             aria-hidden
             className="pointer-events-none absolute -inset-x-[12%] -top-[4%] bottom-[8%] bg-[radial-gradient(closest-side,rgba(76,125,255,.3),rgba(76,125,255,0))]"
           />
-          {/* Fase 3: segundo avatar. Caixa vazia com a proporção do protótipo. */}
           <div data-av-intro="" className="absolute inset-0 flex justify-center">
-            <div
-              id="avatar-contato-wrap"
-              role="group"
-              aria-label={avatarLabels.contact}
-              className="relative h-full flex-none aspect-[896/1200]"
-            />
+            <Avatar id="avatar-contato-wrap" label={avatarLabels.contact} className="h-full flex-none aspect-[896/1200]" />
           </div>
         </div>
       </Container>
