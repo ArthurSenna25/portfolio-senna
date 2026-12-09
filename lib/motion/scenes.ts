@@ -6,7 +6,8 @@ export function scenesMotion(k: Kit) {
   projectCards(k);
 }
 
-const DIM = 0.38;
+// Marco "apagado": 0.6 mantém contraste AA; 0.38 reprovava.
+const DIM = 0.6;
 
 function journey(k: Kit) {
   const { gsap, ST, env, q, qa, onceVisible } = k;

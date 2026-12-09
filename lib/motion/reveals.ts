@@ -56,6 +56,9 @@ function marquee(k: Kit) {
   }
 }
 
+// Palavra "apagada": 0.5 mantém contraste AA (≥ 4,5:1) sobre o fundo; 0.15 reprovava.
+const ABOUT_DIM = 0.5;
+
 /** Sobre: palavras acendem por scrub; foto abre por clip-path (1×) com parallax leve. */
 function about(k: Kit) {
   const { gsap, env, q, qa, inView, onceVisible, sure } = k;
@@ -64,7 +67,7 @@ function about(k: Kit) {
   if (words.length) {
     gsap.fromTo(
       words,
-      { opacity: 0.15 },
+      { opacity: ABOUT_DIM },
       {
         opacity: 1,
         stagger: 0.1,

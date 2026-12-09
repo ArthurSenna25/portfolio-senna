@@ -44,7 +44,7 @@ export function ShotGallery({ title, shots, frame, media, disclaimer }: Props) {
             style={{ aspectRatio: media.thumbRatio }}
             className="relative min-h-11 cursor-zoom-in overflow-hidden rounded-[10px] border border-white/12 bg-[#0A1530] p-0 transition-colors hover:border-cyan"
           >
-            <Image src={s.src} alt="" fill sizes="20vw" className="object-cover object-top" />
+            <Image src={s.src} alt={s.alt} fill sizes="20vw" className="object-cover object-top" />
           </button>
         ))}
       </div>

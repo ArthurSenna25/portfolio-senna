@@ -3,10 +3,8 @@ import { marqueeStack } from "@/lib/content";
 // Duas cópias da lista: o GSAP desliza a trilha em -50% e o loop fecha sem salto (reduced-motion: parada).
 export function StackStrip() {
   return (
-    <div
-      aria-label={`Stack: ${marqueeStack.join(", ")}`}
-      className="relative z-1 overflow-hidden border-y border-ice/8 bg-bg/72 py-5"
-    >
+    <div className="relative z-1 overflow-hidden border-y border-ice/8 bg-bg/72 py-5">
+      <p className="sr-only">{`Stack: ${marqueeStack.join(", ")}`}</p>
       <div aria-hidden data-marquee-track="" className="flex w-max">
         {[...marqueeStack, ...marqueeStack].map((s, i) => (
           <span
