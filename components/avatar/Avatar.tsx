@@ -98,10 +98,20 @@ export function Avatar({ id, label, className, box, when, poster, eager }: Props
     const hidePoster = () =>
       requestAnimationFrame(() => requestAnimationFrame(() => void (posterRef.current && (posterRef.current.style.visibility = "hidden"))));
     el.addEventListener("sa-ready", hidePoster, { once: true });
+    // Clique que chega antes do runtime existir (1º gesto = clique no rosto): reproduz após o mount.
+    let pendingClick = false;
+    const onEarlyClick = () => {
+      if (!unmount) pendingClick = true;
+    };
+    el.addEventListener("click", onEarlyClick);
     // O mount baixa o rosto e ~40 quadros de expressão e redesenha 2 canvas por frame: não compete com o 1º paint.
     const mount = () => {
       if (cancelled || unmount || !window.SennaAvatar) return;
       unmount = mountTracked(el, window.SennaAvatar);
+      if (pendingClick) {
+        pendingClick = false;
+        el.click(); // o runtime guarda a expressão até os quadros carregarem (wantExp)
+      }
     };
     const start = () => {
       if (cancelled || unmount || disarm) return;
@@ -117,6 +127,7 @@ export function Avatar({ id, label, className, box, when, poster, eager }: Props
       cancelled = true;
       window.removeEventListener(READY_EVENT, start);
       el.removeEventListener("sa-ready", hidePoster);
+      el.removeEventListener("click", onEarlyClick);
       disarm?.();
       clearTimeout(timer);
       unmount?.();

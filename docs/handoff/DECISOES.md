@@ -11,7 +11,9 @@ Decisões tomadas por padrão (o briefing não decidia, ou o ambiente exigiu) e 
 
 ## Avatar (desvio principal do protótipo)
 6. **O protótipo tinha busto 3D procedural (Plano C, Three.js) e fallback SVG. Nada disso existe mais.** O avatar final é o Plano A: fotos reais com expressões, desenhadas em canvas 2D por `public/senna-avatar.js` (duas roupas: `avatar-eyes` e `avatar-eyes-suit`). Passar o mouse no peito mostra a versão executiva; clicar no rosto muda a expressão; os olhos seguem o ponteiro.
-7. **Runtime v7.2**: a dica "Conheça o outro lado" só some após hover real (corrige a pílula que sumia após o peek automático). O arquivo foi usado sem edição; o comentário de cabeçalho ainda diz "v7". SHA-256: `56b627de88f8fb78eb19756f83fe50958a3a95edbbafbce641de48c9138470cf`.
+7. **Runtime v7.2**: a dica "Conheça o outro lado" só some após hover real (corrige a pílula que sumia após o peek automático). O arquivo foi usado sem edição; o comentário de cabeçalho ainda diz "v7". SHA-256 (v7.2, substituído): `56b627de88f8fb78eb19756f83fe50958a3a95edbbafbce641de48c9138470cf`.
+    **v7.3 (atual)**: expressão pedida antes de os quadros carregarem fica pendente (`wantExp`) e só usa expressões presentes nas duas roupas. Copiado sem edição. SHA-256: `0acdc3e65b6606a956160df23995303de3aab0ca64dd995588ae4ef903b8287b`.
+    **Clique no rosto (causa real):** o contêiner do `ChipArc` (`absolute inset-0`, ≥ hw) cobria o avatar e recebia o clique (`elementFromPoint` caía fora do `#avatar-wrap`); agora é `pointer-events-none`. Além disso, se o 1º gesto era o clique no rosto, o avatar só montava 400 ms depois e o clique se perdia: o `Avatar` guarda o clique e o reproduz após o mount.
 8. **Não veio `avatar_curious`**: "curioso" usa a pose `smirk`.
 9. **Montagem tardia (Fase 5):** o avatar só monta depois do `load` ou do primeiro gesto, com poster WebP otimizado no lugar até lá. O mount baixa o rosto e ~40 quadros e redesenha 2 canvas por frame; não compete com o primeiro paint.
 10. **Vidro sem `backdrop-filter`** nas áreas sobre o canvas do avatar: o blur sobre um canvas redesenhado a cada frame custava segundos de CPU no mobile.

@@ -82,7 +82,8 @@ function mount(el,o){
   addEventListener('pointerup',e=>{R.hold=0;if(e.pointerType!=='mouse')R.inside=false});
   document.addEventListener('mouseleave',()=>{R.inside=false});
   el.addEventListener('click',e=>{if(e.target.closest('.sa-hint'))return;playExp()});
-  function playExp(){if(reduce||R.exp)return;const names=Object.keys(looks[0]&&looks[0].exp||{});if(!names.length)return;R.exp=names[Math.floor(Math.random()*names.length)];R.expT=0}
+  function expNames(){const a=looks[0]&&looks[0].exp||{},b=looks[1]&&looks[1].exp||{};return Object.keys(a).filter(n=>b[n])}
+  function playExp(){if(reduce||R.exp)return;const names=expNames();if(!names.length){R.wantExp=true;return}R.wantExp=false;R.exp=names[Math.floor(Math.random()*names.length)];R.expT=0}
   // desenho de uma versao (casual/terno)
   function drawLook(i,gx,gy,blink,ex){
     const L=looks[i];if(!L||!L.base)return null;const c=lookCv[i].getContext('2d');c.clearRect(0,0,W,H);
@@ -107,6 +108,7 @@ function mount(el,o){
     if(!alive)return;requestAnimationFrame(frame);
     const dt=Math.min(1/30,(now-last)/1000);last=now;const t=(now-t0)/1000;
     if(!looks[0])return;
+    if(R.wantExp&&!R.exp)playExp();
     // alvo do olhar
     let tx=0,ty=0;const idle=(now-R.lastMove)>1800||!R.ptr;
     if(!GAZE){tx=0;ty=0}
