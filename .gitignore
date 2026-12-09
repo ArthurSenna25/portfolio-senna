@@ -27,3 +27,7 @@ docs/handoff/portfolio/
 Thumbs.db
 npm-debug.log*
 .vercel
+
+# gerados por ferramentas locais
+AGENTS.md
+.playwright-mcp/
