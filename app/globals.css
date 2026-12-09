@@ -70,6 +70,9 @@ body {
 /* Layout compacto do protótipo: (max-width:999px), (max-aspect-ratio:11/10). Base = compacto; ncmp: = notebook/desktop. */
 @custom-variant ncmp (@media (min-width: 1000px) and (min-aspect-ratio: 1101/1000));
 
+/* Card de projeto empilhável no compacto (marcado por scenes.ts quando cabe na tela). */
+@custom-variant data-stack (&[data-stack]);
+
 /* Hero em colunas: só a partir de 1100 px. Entre 1000 e 1099 o título invadia o bloco de texto da esquerda; ali o hero fica empilhado. */
 @custom-variant hw (@media (min-width: 1100px) and (min-aspect-ratio: 1101/1000));
 

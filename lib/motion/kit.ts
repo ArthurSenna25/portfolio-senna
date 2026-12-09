@@ -25,6 +25,10 @@ export function readEnv(): Env {
   };
 }
 
+// Cards de projeto no compacto: topo logo abaixo da barra (68 px) e degrau entre cards.
+export const CARD_TOP_M = 80;
+export const CARD_STEP_M = 12;
+
 export const EASE = { in: "power3.out", io: "power3.inOut" } as const;
 
 export interface Kit {
@@ -43,6 +47,8 @@ export interface Kit {
   sure<T extends gsap.core.Animation>(tw: T): T;
   /** Executa fn dentro do gsap.context (para o revert pegar tweens criados depois). */
   run(fn: () => void): void;
+  /** Registra uma limpeza executada no destroy. */
+  cleanup(fn: () => void): void;
 }
 
 export interface KitHandle {
@@ -93,6 +99,7 @@ export function createKit(gsap: Gsap, ST: ST, env: Env): KitHandle {
       return tw;
     },
     run: (fn) => void ctx.add(fn),
+    cleanup: (fn) => void offs.push(fn),
   };
 
   return {

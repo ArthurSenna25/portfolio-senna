@@ -45,3 +45,6 @@ Decisões tomadas por padrão (o briefing não decidia, ou o ambiente exigiu) e 
 ## Repositório e publicação
 31. **Repositório público:** não versiona fotos originais, `uploads/`, `shots/`, `scratch/`, `vendor/`, `.env*`, `.claude`, `_ambiente-global` nem `AGENTS.md` (gerado pelo `next dev`; está no `.gitignore`). O currículo em `public/` é público por natureza.
 32. **`NEXT_PUBLIC_SITE_URL`** é obrigatória em produção, senão canonical e OG apontam para localhost (ver `CHECKLIST-DEPLOY.md`).
+
+## Cards de projeto no compacto (v7.3)
+33. **Pilha de cards também < 1000 px:** `position: sticky` com topo 80 px (abaixo da barra de 68 px) + degrau de 12 px. Só liga (`data-stack`, marcado em `scenes.ts` a cada `refreshInit`) nos cards que cabem na viewport; card mais alto rola normalmente. O anterior encolhe a .94 e escurece (só `transform`/`opacity`, scrub) quando o próximo passa por cima, mesmo que o próximo seja alto demais para fixar. Reduced-motion: empilha sem encolher. Nenhum ancestral tem overflow ≠ visible (o `body` usa `overflow-x: clip`).

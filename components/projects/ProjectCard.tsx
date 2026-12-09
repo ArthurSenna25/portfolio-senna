@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { Project } from "@/lib/content";
+import { CARD_STEP_M, CARD_TOP_M } from "@/lib/motion/kit";
 import { ClientsCarousel } from "./ClientsCarousel";
 import { CnpemVisual } from "./CnpemVisual";
 import { ShotGallery } from "./ShotGallery";
@@ -18,13 +19,14 @@ export function ProjectCard({ p, index }: { p: Project; index: number }) {
   const style = {
     "--card-h": "min(calc(100svh - 160px), 800px)",
     "--card-top": `calc(84px + ${index * 16}px)`,
+    "--card-top-m": `calc(${CARD_TOP_M}px + ${index * CARD_STEP_M}px)`, // compacto: logo abaixo da barra (68 px) + degrau
   } as CSSProperties;
   return (
     <article
       data-card=""
       aria-labelledby={labelId}
       style={style}
-      className={`relative origin-top overflow-hidden rounded-lg border border-white/12 shadow-[inset_0_1px_0_rgba(255,255,255,.14),0_-24px_60px_rgba(0,0,0,.35)] ncmp:sticky ncmp:top-(--card-top) ncmp:h-(--card-h) ${
+      className={`relative origin-top overflow-hidden rounded-lg border border-white/12 shadow-[inset_0_1px_0_rgba(255,255,255,.14),0_-24px_60px_rgba(0,0,0,.35)] data-stack:sticky data-stack:top-(--card-top-m) ncmp:sticky ncmp:top-(--card-top) ncmp:h-(--card-h) ${
         cnpem ? "bg-[#0B0F1C]" : "bg-[linear-gradient(160deg,#111a38_0%,#0A1020_62%)]"
       }`}
     >
