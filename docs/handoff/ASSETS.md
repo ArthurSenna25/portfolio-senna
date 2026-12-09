@@ -1,11 +1,12 @@
-# Assets
+# Assets (`public/`)
 
-| Arquivo | Origem | Uso | Peso |
-|---|---|---|---|
-| `portfolio/assets/foto-sobre.webp` | `anexos/fotos_site/foto_mesa_04_maos_juntas.jpg`, 900 px, WebP q80 | Sobre (FIG. 01), `loading=lazy` | ~68 KB |
-| `portfolio/assets/Curriculo_Arthur_de_Senna.pdf` | `anexos/` | Currículo (nav e contato) | — |
-| `portfolio/vendor/*.js` | kit | GSAP 3.15.1, ScrollTrigger, SplitText (não usado), three.bundle (r17x, `window.THREE` + `RoomEnvironment`) | 118 KB + 750 KB |
-| Avatar | procedural (Plano C) | sem imagens; SVG do Plano B no markup | 0 |
-| Fontes | Google Fonts | Bricolage Grotesque 600/700/800, Instrument Serif itálico, Inter 400/500/600, JetBrains Mono 400/500 | — |
+| Arquivo | Uso |
+|---|---|
+| `avatar-eyes/` · `avatar-eyes-suit/` | quadros WebP do retrato (casual e executivo): base, `face_full`, olhar, piscadas e expressões |
+| `senna-avatar.js` | runtime do avatar (v7.2, canvas 2D); ver `DECISOES.md` nº 7 |
+| `projetos/` | prints dos projetos e das barbearias (WebP, todos com `alt` em `lib/content.ts`) |
+| `foto-sobre.webp` | foto do Sobre (900 px, tingida de azul), `loading=lazy` |
+| `og.png` | imagem Open Graph 1200×630, gerada por `scripts/gen-og.mjs` |
+| `curriculo-arthur-de-senna.pdf` | currículo (nav e contato); versão final a confirmar |
 
-Não usadas (disponíveis no kit): demais fotos de `fotos_site/` (lousa ETEC, mesa, trono). Boas candidatas para uma futura página de caso ou para a imagem OG.
+Fontes: Bricolage Grotesque 600/700/800, Instrument Serif itálico, Inter 400/500/600, JetBrains Mono 400/500, carregadas por `next/font`. Bibliotecas: só GSAP + ScrollTrigger (npm). Fotos originais, uploads e capturas do processo não são versionados.
