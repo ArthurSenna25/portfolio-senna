@@ -79,11 +79,11 @@ export function Hero() {
           </span>
         </div>
 
-        <div data-qa-item="" className={`${BLOCK} col-start-1 row-start-5 items-stretch hw:row-start-1 hw:items-end hw:justify-self-end`}>
-          <div data-hero-in="" className="flex w-full flex-wrap gap-2.5 hw:justify-end">
+        <div data-qa-item="" className={`${BLOCK} col-start-1 row-start-5 mt-7 items-stretch hw:row-start-1 hw:mt-0 hw:items-end hw:justify-self-end`}>
+          <div data-hero-in="" className="flex w-full flex-wrap gap-3 hw:justify-end">
             <a
               href="#projetos"
-              className="glass inline-flex min-h-[52px] flex-[1_1_200px] items-center justify-center rounded-full px-[22px] text-[15px] font-medium transition-colors hover:bg-white/12 hw:flex-none"
+              className="glass inline-flex min-h-[52px] flex-[1_1_200px] items-center justify-center rounded-full px-6 text-[15px] font-medium transition-colors hover:bg-white/12 hw:flex-none"
             >
               {hero.ctaProjects}
             </a>

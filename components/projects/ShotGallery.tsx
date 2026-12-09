@@ -8,6 +8,12 @@ import { Lightbox } from "./Lightbox";
 type Props = Pick<Project, "title" | "shots" | "frame" | "disclaimer"> & { media: NonNullable<Project["media"]> };
 
 /** Janela de navegador com a captura principal + miniaturas; qualquer imagem abre o lightbox. */
+/** Largura mínima da miniatura para a hit area de 44 px de altura não estourar a coluna (aspect-ratio × min-h). */
+function thumbMinW(ratio: string) {
+  const [w = 1, h = 1] = ratio.split("/").map(Number);
+  return Math.ceil((44 * w) / h);
+}
+
 export function ShotGallery({ title, shots, frame, media, disclaimer }: Props) {
   const [open, setOpen] = useState<number | null>(null);
   const [main, ...thumbs] = shots;
@@ -34,7 +40,7 @@ export function ShotGallery({ title, shots, frame, media, disclaimer }: Props) {
           <Image src={main.src} alt={main.alt} fill sizes="(min-width:1000px) 45vw, 100vw" className="object-cover object-top" />
         </button>
       </div>
-      <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${media.thumbCols}, minmax(0,1fr))` }}>
+      <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(${thumbMinW(media.thumbRatio)}px, 1fr))` }}>
         {thumbs.map((s, i) => (
           <button
             key={s.src}

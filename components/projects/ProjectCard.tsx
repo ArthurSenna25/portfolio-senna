@@ -81,7 +81,7 @@ export function ProjectCard({ p, index }: { p: Project; index: number }) {
             ))}
           </div>
           {(p.link || p.linkNote) && (
-            <div className="mt-auto flex flex-wrap gap-2.5">
+            <div className="mt-auto flex flex-wrap gap-3 pt-2">
               {p.link ? (
                 <a
                   href={p.link.href}

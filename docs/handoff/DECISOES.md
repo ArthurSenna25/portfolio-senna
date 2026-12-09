@@ -48,3 +48,6 @@ Decisões tomadas por padrão (o briefing não decidia, ou o ambiente exigiu) e 
 
 ## Cards de projeto no compacto (v7.3)
 33. **Pilha de cards também < 1000 px:** `position: sticky` com topo 80 px (abaixo da barra de 68 px) + degrau de 12 px. Só liga (`data-stack`, marcado em `scenes.ts` a cada `refreshInit`) nos cards que cabem na viewport; card mais alto rola normalmente. O anterior encolhe a .94 e escurece (só `transform`/`opacity`, scrub) quando o próximo passa por cima, mesmo que o próximo seja alto demais para fixar. Reduced-motion: empilha sem encolher. Nenhum ancestral tem overflow ≠ visible (o `body` usa `overflow-x: clip`).
+
+## Botões (v7.3)
+34. **Grupos de botões:** mínimo de 12 px entre botões (hero `gap-3`, miniaturas das capturas `gap-3`, link do card com respiro acima), mesma altura (52 px) e mesmo raio (pílula) nos CTAs do hero, 28 px entre a insígnia e os CTAs no compacto (antes 0), hit area ≥ 44 px. Miniaturas usam `auto-fit` com largura mínima derivada da hit area (antes 4 miniaturas se sobrepunham 3 px em 390 px). Itens dentro da pílula da barra de navegação e do menu móvel ficam colados de propósito (linhas de 44–48 px dentro de um único vidro).
