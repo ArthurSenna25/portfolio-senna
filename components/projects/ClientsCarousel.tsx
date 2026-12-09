@@ -61,7 +61,7 @@ export function ClientsCarousel({ title, shots }: Pick<Project, "title" | "shots
               i === cur ? "opacity-100" : "opacity-0"
             }`}
           >
-            <Image src={s.src} alt="" fill sizes="(min-width:1000px) 45vw, 100vw" className="object-cover" />
+            <Image src={s.src} alt={s.alt} fill sizes="(min-width:1000px) 45vw, 100vw" className="object-cover" />
           </button>
         ))}
         <button type="button" onClick={() => go(cur - 1)} aria-label={projectsUi.carousel.prev} className={`${ARROW} left-2.5`}>←</button>
@@ -79,7 +79,7 @@ export function ClientsCarousel({ title, shots }: Pick<Project, "title" | "shots
               onClick={() => go(i)}
               aria-label={`Mostrar ${s.label}`}
               aria-current={i === cur}
-              className="grid h-11 w-7 cursor-pointer place-items-center border-0 bg-transparent p-0"
+              className="grid h-11 w-11 cursor-pointer place-items-center border-0 bg-transparent p-0"
             >
               <span
                 className={`block h-1.5 rounded-full transition-[width,background-color] duration-300 ${

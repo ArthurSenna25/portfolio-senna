@@ -71,9 +71,9 @@ export function ChipArc() {
   }, []);
 
   const cls =
-    "pointer-events-none absolute top-0 left-0 z-3 invisible in-data-[chip-mode=arc]:ncmp:visible";
+    "pointer-events-none absolute top-0 left-0 z-3 invisible in-data-[chip-mode=arc]:hw:visible";
   return (
-    <div ref={ref} className="absolute inset-0 hidden ncmp:block">
+    <div ref={ref} className="absolute inset-0 hidden hw:block">
       {(["L", "R"] as const).flatMap((side) =>
         (side === "L" ? hero.softChips : hero.stackChips).map((label, i) => (
           <span key={side + label} data-chip-lat="" data-side={side} data-i={i} className={cls}>
